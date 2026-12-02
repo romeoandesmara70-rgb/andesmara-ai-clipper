@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andesmara AI Clipper</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--line:#26334d;--muted:#9aa8c0;--text:#f4f7ff;--gold:#f5c76b;--blue:#6ea8fe}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a2d);color:var(--text);font:15px system-ui,Arial}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}.tag{font-size:12px;color:#b9c8df;border:1px solid var(--line);padding:7px 11px;border-radius:30px}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0}p{color:var(--muted);line-height:1.55}.hero{margin:28px 0 22px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.card{background:rgba(20,28,48,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 32px #0003}
+h2{font-size:17px;margin:0 0 15px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#10182a;color:#c7d3e7;border-radius:10px;padding:9px 14px;cursor:pointer}.tab.active{background:#233858;border-color:#5276a8;color:white}
+label{display:block;font-size:13px;color:#cbd6e8;margin:13px 0 7px}input,textarea,select{width:100%;background:#0c1425;border:1px solid #30405d;border-radius:10px;color:white;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+.drop{border:1.5px dashed #526789;border-radius:13px;padding:24px;text-align:center;background:#0e1729;color:#c4d0e2}.drop input{display:none}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--gold);color:#1c2434}.btn.secondary{background:#263752;color:#eaf1ff;border:1px solid #405574}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.preview{background:#080d18;border:1px solid var(--line);border-radius:13px;min-height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7f91ad;text-align:center;padding:12px}.preview video{width:100%;max-height:360px}.hint{font-size:12px;color:#8fa0ba}.status{margin-top:12px;padding:11px;border-radius:10px;background:#101a2c;color:#b9c9df;font-size:13px}
+.results{margin-top:20px}.empty{border:1px dashed #3b4b68;border-radius:12px;padding:22px;text-align:center;color:#91a1bb}
+.clip{padding:14px 0;border-top:1px solid var(--line)}.clip:first-child{border-top:0}.cliphead{display:flex;justify-content:space-between;gap:10px}.score{color:var(--gold);font-weight:800}.clip p{margin:7px 0}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#263752;color:#dce8fa;display:inline-block;margin:3px 4px 3px 0}
+footer{margin:25px 0;color:#74849e;font-size:12px}
+@media(max-width:760px){.wrap{padding:16px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.card{padding:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">ANDESMARA <span>AI CLIPPER</span></div><div class="tag">AI CONTENT WORKSPACE · BETA</div></header>
+<section class="hero"><div class="tag">LONG VIDEO → SHORT CONTENT</div><h1>Temukan momen terbaik.<br><span style="color:var(--gold)">Ubah jadi clip bernilai.</span></h1><p>Masukkan video atau transkrip. AI membantu menemukan bagian yang kuat, inti pembahasan, hook, dan ide potongan konten.</p></section>
+<section class="grid">
+<div class="card">
+<h2>① Masukkan sumber video</h2>
+<div class="tabs"><button class="tab active" id="urlTab">Link video</button><button class="tab" id="fileTab">Upload video</button></div>
+<div id="urlPane"><label>Link YouTube / Facebook</label><input id="videoUrl" placeholder="Tempel URL video di sini"><p class="hint">Link dipakai sebagai referensi sumber. Pengambilan video otomatis memerlukan integrasi backend dan akses yang diizinkan.</p></div>
+<div id="filePane" hidden><label>Pilih video dari perangkat</label><label class="drop" for="videoFile">⬆️<br><b>Pilih file video</b><br><span class="hint">MP4, MOV, atau WEBM</span><input type="file" id="videoFile" accept="video/*"></label></div>
+<label>Transkrip / teks pembahasan (untuk analisis AI)</label><textarea id="transcript" placeholder="Tempel transkrip video di sini. Pada tahap integrasi berikutnya, transkrip bisa dibuat otomatis dari audio video."></textarea>
+<label>Fokus pencarian momen</label><select id="focus"><option value="viral">Potensi viral: hook, emosi, kejutan, dan rasa penasaran</option><option value="insight">Daging pembahasan: ilmu, argumen, dan solusi</option><option value="story">Cerita, pengalaman, dan kisah inspiratif</option><option value="all">Semua jenis momen terbaik</option></select>
+<div class="actions"><button class="btn" id="analyze">Analisis dengan AI</button><button class="btn secondary" id="clear">Reset</button></div>
+<div class="status" id="status">Siap. Masukkan transkrip dan jalankan analisis AI.</div>
+</div>
+<div class="card">
+<h2>② Preview sumber</h2><div class="preview" id="preview">Preview video akan tampil di sini</div>
+<div class="hint" style="margin-top:12px">Untuk link YouTube, preview dapat dibuka melalui embed jika video mengizinkan. Facebook dapat membatasi embed berdasarkan privasi dan izin pemilik.</div>
+<div class="results"><h2>③ Format clip yang disarankan</h2>
+<label>Durasi target</label><select id="duration"><option>30–45 detik</option><option>45–60 detik</option><option>60–90 detik</option><option>90–180 detik</option></select>
+<label>Rasio video</label><select id="ratio"><option>9:16 · Reels / Shorts / TikTok</option><option>1:1 · Feed</option><option>16:9 · YouTube</option></select>
+</div></div>
+</section>
+<section class="card results"><h2>④ Hasil pencarian momen</h2><div id="results" class="empty">Belum ada hasil. Setelah analisis, kandidat momen akan muncul di sini.</div></section>
+<footer>Andesmara AI Clipper · Analisis AI memerlukan koneksi backend dan API key. Gunakan hanya video yang Anda miliki atau berhak olah.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let mode='url', objectUrl=null;
+function setMode(m){mode=m;$('urlPane').hidden=m!=='url';$('filePane').hidden=m!=='file';$('urlTab').classList.toggle('active',m==='url');$('fileTab').classList.toggle('active',m==='file')}
+$('urlTab').onclick=()=>setMode('url');$('fileTab').onclick=()=>setMode('file');
+$('videoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);$('preview').innerHTML='';const v=document.createElement('video');v.src=objectUrl;v.controls=true;$('preview').append(v)};
+$('videoUrl').onchange=()=>{const u=$('videoUrl').value.trim();let id='';try{const x=new URL(u);if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);else if(x.hostname.includes('youtube.com'))id=x.searchParams.get('v')||'';}catch{}if(id){$('preview').innerHTML='';const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);f.width='100%';f.height='260';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;$('preview').append(f)}else $('preview').textContent='Link tersimpan sebagai referensi. Preview embed tidak tersedia untuk URL ini.'};
+$('clear').onclick=()=>{ $('videoUrl').value='';$('transcript').value='';$('videoFile').value='';$('results').className='empty';$('results').textContent='Belum ada hasil. Setelah analisis, kandidat momen akan muncul di sini.';$('preview').textContent='Preview video akan tampil di sini';$('status').textContent='Formulir direset.';};
+$('analyze').onclick=async()=>{const transcript=$('transcript').value.trim();if(!transcript){$('status').textContent='Masukkan transkrip terlebih dahulu. Analisis otomatis dari file/link memerlukan modul transkripsi yang belum dipasang.';return}
+$('analyze').disabled=true;$('status').textContent='AI sedang menganalisis transkrip…';
+try{const r=await fetch('/.netlify/functions/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript,focus:$('focus').value,duration:$('duration').value,ratio:$('ratio').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Analisis gagal');render(d.clips||[]);$('status').textContent='Analisis selesai.'}
+catch(e){$('status').textContent=e.message+' Pastikan backend Netlify sudah dipasang dan OPENAI_API_KEY sudah diatur.'}
+finally{$('analyze').disabled=false}};
+function render(clips){const box=$('results');box.className='';box.innerHTML='';if(!clips.length){box.className='empty';box.textContent='Tidak ada kandidat momen yang dikembalikan.';return}
+clips.forEach((c,i)=>{const el=document.createElement('div');el.className='clip';const h=document.createElement('div');h.className='cliphead';const b=document.createElement('b');b.textContent=(i+1)+'. '+(c.title||'Momen terbaik');const s=document.createElement('span');s.className='score';s.textContent=(c.score??'—')+'/100';h.append(b,s);el.append(h);const time=document.createElement('p');time.textContent='Perkiraan waktu: '+(c.start||'—')+' – '+(c.end||'—');el.append(time);const desc=document.createElement('p');desc.textContent=c.reason||'';el.append(desc);const quote=document.createElement('p');quote.textContent='Inti pembahasan: '+(c.insight||'');el.append(quote);const hook=document.createElement('p');hook.textContent='Hook: '+(c.hook||'');el.append(hook);(c.tags||[]).forEach(t=>{const p=document.createElement('span');p.className='pill';p.textContent=t;el.append(p)});box.append(el)})}
+</script></body></html>
